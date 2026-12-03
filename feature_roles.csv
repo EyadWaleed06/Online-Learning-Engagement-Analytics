@@ -1,0 +1,6 @@
+,columns
+never use as feature,total_marks; mean_mark_graded; official_mark
+PCA candidates - raw counts (skewed: log or winsorised copy),average_login; viewed_courses; assignments; quizzes_completed; quizzes_attempted
+PCA candidates - rates & shares (preferred),logins_per_course; viewed_courses_per_course; files_per_course; assignments_per_course; forum_per_course; quiz_completion_rate; attempts_per_quiz
+PCA candidates - time-of-day composition,share_midnight; share_early_morning; share_late_morning; share_afternoon; share_evening; share_night; share_weekend_login
+drop before PCA (collinear / near-constant),attendance_taken; files_downloaded; forum_posts
