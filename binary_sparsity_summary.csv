@@ -1,0 +1,14 @@
+Feature,Count_0,Count_1,Percentage_1,Sparse,Highly_Positive
+any_quiz_completed,8103,8806,52.078774617067836,False,False
+any_quiz_attempted,8004,8905,52.664261635815244,False,False
+has_quiz_available,6856,10053,59.45354544916908,False,False
+no_recorded_activity,16781,128,0.7569933171683718,True,False
+assessment_participation,2885,14024,82.93808031225974,False,False
+login_period_midnight,9362,7547,44.633035661482054,False,False
+login_period_early_morning,13883,3026,17.89579513868354,False,False
+login_period_late_morning,16128,781,4.618842036785144,True,False
+login_period_afternoon,12665,4244,25.099059672363833,False,False
+login_period_evening,16820,89,0.5263469158436336,True,False
+login_period_night,16871,38,0.2247323910343604,True,False
+login_period_mixed,15854,1055,6.23928085634869,False,False
+login_period_no_login,16780,129,0.7629073274587498,True,False

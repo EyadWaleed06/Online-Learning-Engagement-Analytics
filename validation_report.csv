@@ -1,0 +1,16 @@
+Validation_Check,Passed,Status
+Student count preserved,True,PASSED
+Original column count,True,PASSED
+Final column count,True,PASSED
+Engineered feature count,True,PASSED
+Unique student IDs,True,PASSED
+No missing student IDs,True,PASSED
+No duplicate rows,True,PASSED
+No duplicate column names,True,PASSED
+No new missing values,True,PASSED
+No infinite numerical values,True,PASSED
+Valid engagement scores,True,PASSED
+Valid activity breadth,True,PASSED
+Valid one-hot encoding,True,PASSED
+Missing academic grades preserved,True,PASSED
+All original values preserved,True,PASSED

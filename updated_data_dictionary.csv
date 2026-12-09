@@ -1,0 +1,77 @@
+column,role,definition,dtype,missing
+userid,id,Anonymised student identifier. Unique in the student table.,int64,0
+number_of_courses,exposure,Number of course enrolments per student. Denominator for all per-course rates.,float64,0
+average_login,engagement,Mean number of logins per course enrolment.,float64,0
+viewed_courses,engagement,Mean number of course items viewed per enrolment.,float64,0
+attendance_taken,engagement_sparse,Mean attendance events; 75% of students are at 0 - near-constant.,float64,0
+files_downloaded,engagement_sparse,Mean file downloads; 75% of students are at 0 - near-constant.,float64,0
+assignments,engagement,Mean number of assignments per enrolment.,float64,0
+forum_posts,engagement_sparse,Mean forum messages created; 75% of students are at 0 - near-constant.,float64,0
+quizzes,exposure,Mean number of quizzes offered per enrolment.,float64,0
+quizzes_completed,engagement,Mean quizzes completed per enrolment.,float64,0
+quizzes_attempted,engagement,Mean quiz attempts including retries; may exceed quizzes.,float64,0
+average_login_w,engagement_winsorised,Winsorised copy (99.5th percentile) of average_login,float64,0
+viewed_courses_w,engagement_winsorised,Winsorised copy (99.5th percentile) of viewed_courses,float64,0
+files_downloaded_w,engagement_winsorised,Winsorised copy (99.5th percentile) of files_downloaded,float64,0
+attendance_taken_w,engagement_winsorised,Winsorised copy (99.5th percentile) of attendance_taken,float64,0
+assignments_w,engagement_winsorised,Winsorised copy (99.5th percentile) of assignments,float64,0
+forum_posts_w,engagement_winsorised,Winsorised copy (99.5th percentile) of forum_posts,float64,0
+quizzes_w,engagement_winsorised,Winsorised copy (99.5th percentile) of quizzes,float64,0
+quizzes_completed_w,engagement_winsorised,Winsorised copy (99.5th percentile) of quizzes_completed,float64,0
+quizzes_attempted_w,engagement_winsorised,Winsorised copy (99.5th percentile) of quizzes_attempted,float64,0
+logins_per_course,engagement_norm,average_login / number_of_courses. Preferred over the raw counter.,float64,0
+viewed_courses_per_course,engagement_norm,viewed_courses / number_of_courses.,float64,0
+files_per_course,engagement_norm,files_downloaded / number_of_courses.,float64,0
+assignments_per_course,engagement_norm,assignments / number_of_courses.,float64,0
+forum_per_course,engagement_norm,forum_posts / number_of_courses.,float64,0
+quiz_completion_rate,engagement_norm,"quizzes_completed / quizzes, 0 when no quiz. Bounded 0..1.",float64,0
+attempts_per_quiz,engagement_norm,quizzes_attempted / quizzes; retry intensity.,float64,0
+share_midnight,composition,Share of logins between 00 and 05. Sums with the other five shares to 1.,float64,0
+share_early_morning,composition,Share of logins between 05 and 08.,float64,0
+share_late_morning,composition,Share of logins between 08 and 12.,float64,0
+share_afternoon,composition,Share of logins between 12 and 17.,float64,0
+share_evening,composition,Share of logins between 17 and 21.,float64,0
+share_night,composition,Share of logins between 21 and 24.,float64,0
+share_weekend_login,composition,Weekend logins / total logins.,float64,0
+total_marks,outcome,Sum of agreed marks across enrolments. Zero where every enrolment has a status code.,float64,0
+mean_mark_graded,outcome_alt,Mean mark over genuinely graded enrolments only. NA if none. Robustness outcome.,float64,1139
+n_graded_courses,outcome_context,"Count of enrolments with a numeric mark (mark > 0, not a status code).",float64,1139
+n_course_records,outcome_context,Count of enrolments present in the detailed file; 0 for 557 students.,float64,557
+has_special_grade,status,True if any enrolment carries W/W1/W2/P/S/CN/R/U/I/WP.,object,557
+has_zero_mark,status,True if any enrolment has a mark of 0 (status code or genuine zero).,object,557
+courses_with_mark,outcome_context,Enrolments with a numeric mark; 0 means the student was never graded.,float64,557
+official_mark,outcome,"Copy of average_marks, renamed for readability in later notebooks.",float64,0
+no_graded_mark,status,True if the student has no numeric grade at all.,bool,0
+zero_official_mark,status,True if the official average mark is exactly 0.,bool,0
+any_quiz_completed,engagement_engineered,"1 if at least one quiz was completed, otherwise 0.",int64,0
+any_quiz_attempted,engagement_engineered,"1 if at least one quiz was attempted, otherwise 0.",int64,0
+has_quiz_available,exposure,"1 if quizzes were recorded as available, otherwise 0.",int64,0
+no_recorded_activity,engagement_sparse,1 if all measured activity variables are zero.,int64,0
+activity_breadth,engagement_engineered,"Number of distinct recorded activity categories, from 0 to 7.",int64,0
+activity_breadth_ratio,redundant_representation,Activity breadth divided by 7.,float64,0
+learning_resource_activity,engagement_engineered,Sum of mean course views and mean file downloads.,float64,0
+assessment_participation,engagement_engineered,1 if assignment or quiz activity is recorded.,int64,0
+dominant_login_period,temporal_category,Login period with the highest share; ties are Mixed.,object,0
+course_load_group,exposure_group,Low: 1-5 courses; Medium: 6-7; High: 8-11.,category,0
+engagement_score,engagement_composite,"Equal-weight average of six log-transformed and min-max normalized winsorized activity indicators, multiplied by 100.",float64,0
+engagement_level,engagement_group,"Relative Low, Medium or High engagement based on score tertiles.",category,0
+log_average_login,engagement_transformed,Natural logarithmic transformation log(1 + average_login).,float64,0
+log_viewed_courses,engagement_transformed,Natural logarithmic transformation log(1 + viewed_courses).,float64,0
+log_files_downloaded,engagement_transformed,Natural logarithmic transformation log(1 + files_downloaded).,float64,0
+log_attendance_taken,engagement_transformed,Natural logarithmic transformation log(1 + attendance_taken).,float64,0
+log_assignments,engagement_transformed,Natural logarithmic transformation log(1 + assignments).,float64,0
+log_forum_posts,engagement_transformed,Natural logarithmic transformation log(1 + forum_posts).,float64,0
+log_quizzes,exposure_transformed,Natural logarithmic transformation log(1 + quizzes).,float64,0
+log_quizzes_completed,engagement_transformed,Natural logarithmic transformation log(1 + quizzes_completed).,float64,0
+log_quizzes_attempted,engagement_transformed,Natural logarithmic transformation log(1 + quizzes_attempted).,float64,0
+log_learning_resource_activity,engagement_transformed,Natural logarithmic transformation log(1 + learning_resource_activity).,float64,0
+engagement_level_encoded,engagement_group_encoded,"Ordinal encoding: Low=0, Medium=1, High=2.",int64,0
+course_load_group_encoded,exposure_encoded,"Ordinal encoding of course load: Low=0, Medium=1, High=2.",int64,0
+login_period_midnight,temporal_encoded,"1 if dominant login period is Midnight, otherwise 0.",int64,0
+login_period_early_morning,temporal_encoded,"1 if dominant login period is Early Morning, otherwise 0.",int64,0
+login_period_late_morning,temporal_encoded,"1 if dominant login period is Late Morning, otherwise 0.",int64,0
+login_period_afternoon,temporal_encoded,"1 if dominant login period is Afternoon, otherwise 0.",int64,0
+login_period_evening,temporal_encoded,"1 if dominant login period is Evening, otherwise 0.",int64,0
+login_period_night,temporal_encoded,"1 if dominant login period is Night, otherwise 0.",int64,0
+login_period_mixed,temporal_encoded,"1 if dominant login period is Mixed, otherwise 0.",int64,0
+login_period_no_login,temporal_encoded,"1 if dominant login period is No Login, otherwise 0.",int64,0

@@ -1,0 +1,7 @@
+Feature_1,Feature_2,Correlation,Absolute_Correlation
+activity_breadth,activity_breadth_ratio,0.999999999999995,0.999999999999995
+log_viewed_courses,log_learning_resource_activity,0.9998984592495248,0.9998984592495248
+no_recorded_activity,login_period_no_login,0.9960868098506707,0.9960868098506707
+any_quiz_completed,any_quiz_attempted,0.9883323233914393,0.9883323233914393
+log_average_login,log_viewed_courses,0.9370185162920478,0.9370185162920478
+log_average_login,log_learning_resource_activity,0.9368514787937525,0.9368514787937525

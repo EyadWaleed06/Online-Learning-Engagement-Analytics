@@ -1,0 +1,16 @@
+recommendation,columns
+never use as feature,total_marks; mean_mark_graded; official_mark
+PCA candidates - raw counts (skewed: log or winsorised copy),average_login; viewed_courses; assignments; quizzes_completed; quizzes_attempted
+PCA candidates - rates & shares (preferred),logins_per_course; viewed_courses_per_course; files_per_course; assignments_per_course; forum_per_course; quiz_completion_rate; attempts_per_quiz
+PCA candidates - time-of-day composition,share_midnight; share_early_morning; share_late_morning; share_afternoon; share_evening; share_night; share_weekend_login
+drop before PCA (collinear / near-constant),attendance_taken; files_downloaded; forum_posts
+Exclude identifiers from PCA,userid
+Exclude academic outcomes and grade metadata from engagement PCA,total_marks; official_mark; mean_mark_graded; n_graded_courses; n_course_records; courses_with_mark; has_special_grade; has_zero_mark; no_graded_mark; zero_official_mark
+Candidate transformed engagement features,log_average_login; log_viewed_courses; log_files_downloaded; log_attendance_taken; log_assignments; log_forum_posts; log_quizzes_completed; log_quizzes_attempted; log_learning_resource_activity
+Contextual or exposure variables,number_of_courses; has_quiz_available; quizzes; quizzes_w; log_quizzes; course_load_group; course_load_group_encoded
+Prefer one representation of activity breadth,activity_breadth; activity_breadth_ratio
+External engagement interpretation variables,engagement_score; engagement_level; engagement_level_encoded
+Sparse engineered features - investigate before selection,no_recorded_activity; login_period_late_morning; login_period_evening; login_period_night; login_period_no_login
+One-hot features - evaluate redundancy and sparsity,login_period_midnight; login_period_early_morning; login_period_late_morning; login_period_afternoon; login_period_evening; login_period_night; login_period_mixed; login_period_no_login
+Original categorical interpretation variables,dominant_login_period; course_load_group; engagement_level
+Binary participation indicators,any_quiz_completed; any_quiz_attempted; has_quiz_available; no_recorded_activity; assessment_participation
