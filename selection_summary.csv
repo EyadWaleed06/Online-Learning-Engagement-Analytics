@@ -1,0 +1,6 @@
+Metric,Value
+Original Features,76
+After Removing ID,75
+Constant Features,0
+Removed Correlated Features,23
+Final Features,40
